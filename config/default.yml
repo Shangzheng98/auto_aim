@@ -1,0 +1,22 @@
+%YAML:1.0
+---
+# Use red or blue for the visible light bars. All fields are optional.
+color: red
+brightness_threshold: 60
+color_threshold: 16
+min_color_fraction: 0.5     # Fraction of the contour with matching color
+
+# Contour area in pixels squared. Angles are in degrees.
+min_area: 20
+max_area: 100000
+max_tilt_deg: 30
+max_angle_gap_deg: 8
+min_height_ratio: 0.7       # Shorter / taller bar
+max_center_intensity: 50    # Mean grayscale intensity between bars
+
+use_roi: 1                  # 0 for full-frame detection, 1 for adaptive ROI
+rescan_interval: 100        # Full-frame scan period in frames
+max_misses: 15              # Consecutive misses before full-frame search
+roi_scale: 2.5              # Initial scale relative to the last detection
+
+depth_radius: 2             # Pixels around the center. 0 samples one pixel.

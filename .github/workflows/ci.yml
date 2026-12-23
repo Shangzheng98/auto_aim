@@ -1,0 +1,29 @@
+name: Vision checks
+on:
+  push:
+    branches: [auto-aim-v2, master]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        gui: ["OFF", "ON"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install OpenCV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopencv-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAUTOAIM_WITH_GUI=${{ matrix.gui }}
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test without hardware or a display
+        run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,9 @@
+/build*/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+/.cache/
+/.idea/
+/.vscode/
+*.csv
+*.bag
